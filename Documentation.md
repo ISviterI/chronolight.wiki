@@ -1,46 +1,124 @@
-Chronolight Documentation (1.1.0)
+# Chronolight Documentation (1.2.8)
 
-
-# Installation
+## Installation
 
 ```bash
 pip install chronolight
 ```
 
-# API Reference
+---
 
-## Timeline
-Main class for creating timelines
+## API Reference
 
+### `delay(seconds: float, func, *args, **kwargs)`
+Waits for `seconds` seconds and executes `func`.  
+- Supports **sync** and **async** functions.  
+- Executes in a separate thread or asyncio task if needed.
 
-### `.call(function, *args, **kwargs)`
-Calls a function
+```python
+from chronolight import delay
 
-### `.wait(seconds:float)`
-Waits N seconds in timeline
+delay(2, lambda: print("Executed after 2 seconds"))
+```
 
-### `.run(threaded:bool)`
-Runs the timeline
+---
 
-## `.delay(seconds:float, function, *args, **kwargs)`
-Waits N seconds and then activates threaded function
+### `after_delay(seconds: float, func, *args, **kwargs)`
+Waits for `seconds` seconds, executes `func`, and **returns the result**.  
+- Blocks the current thread until the function finishes.  
 
-## `.after_delay(seconds:float, function, *args, **kwargs)`
-Same as `.delay()` but it doesn't activate threaded function but returns the returned value
+```python
+from chronolight import after_delay
 
-## Chain
-Main class for building chains
+result = after_delay(1, lambda: 5+5)
+print(result)  # 10
+```
 
-### `.then(seconds:float, function, *args, **kwargs)`
-Same as `.delay()`, returns `self`
+---
 
-### `.then_if(seconds:float, function, result, *args, **kwargs))`
-Same as `.then()`, compares the last result from `.then()` with `result` argument
+### **Timeline**
+A class for sequentially scheduling function calls and delays.
 
-### `.then_else(seconds:float, function, *args, **kwargs)`
-Same as `.then()`, only works if the last result from `.then_if()` was false
+#### `.call(function, *args, **kwargs)`
+Adds a function to the timeline.  
 
-# Quick start
+#### `.wait(seconds: float)`
+Adds a delay to the timeline.  
+
+#### `.run(threaded: bool = False)`
+Executes all actions in the timeline.  
+- `threaded=True` uses threads/async delay; `threaded=False` blocks the main thread.
+
+#### `.repeat(times: int = 2, threaded: bool = False)`
+Repeats the timeline `times` times.  
+
+#### `.reverse()`
+Reverses the order of actions.  
+
+#### `.pause()` / `.resume()`
+Pauses or resumes the timeline during execution.
+
+---
+
+### **Chain**
+A class for chaining multiple delayed functions with conditional logic.
+
+#### `.then(seconds: float, function, *args, **kwargs)`
+Executes `function` after `seconds`. Returns `self` for chaining.  
+
+#### `.then_if(seconds: float, function, result, *args, **kwargs)`
+Executes `function` only if the last `.then()` returned `result`.  
+
+#### `.then_else(seconds: float, function, *args, **kwargs)`
+Executes `function` if the last `.then_if()` returned false.
+
+---
+
+## CLI Commands (`chronolight`)
+
+### `execute`
+Execute a shell command after a delay.
+
+```bash
+chronolight execute 5 "echo Hello World"
+```
+
+Options:  
+- `--seconds` (`int`) — delay before execution.  
+- `--command` (`str`) — shell command to execute.  
+- `--repeat` (`int`) — number of times to repeat the command.
+
+---
+
+### `timer`
+Simple countdown timer with optional system notification.
+
+```bash
+chronolight timer 10 "Time's up!"
+```
+
+Options:  
+- `--seconds` (`int`) — countdown duration.  
+- `--message` (`str`) — message after timer ends.  
+- `--notify` (`bool`) — enable system notification.
+
+---
+
+### `progress`
+Display a progress bar for a given time.
+
+```bash
+chronolight progress 5 "Loading..."
+```
+
+Options:  
+- `--seconds` (`int`) — total duration.  
+- `--message` (`str`) — description for the progress bar.
+
+---
+
+## Quick Start
+
 ```python
 import chronolight as cl
 
@@ -61,33 +139,10 @@ print("Timeline end 2")
 # pretty cool right?
 ```
 
-# Advanced start
-```python
-import chronolight as cl
+---
 
-# bruh
+## Notes
 
-def bruh(three:bool=False):
-    if three:
-        print("bruh3")
-    else:
-        print("bruh")
-    return 5
-
-# creating timeline
-
-tl = cl.Timeline()
-tl.call(bruh)
-tl.wait(1)
-tl.call(bruh, True)
-tl.run(True)
-
-# creating chain
-
-cl.Chain(1,lambda: print("bruh1")).then(1,lambda: print("bruh2")).then(1,bruh, True).then_if(1,lambda:print("gud bruh"),5).then_else(1,lambda:print("not gud bruh"))
-
-# using delay and after_delay
-
-cl.delay(2,bruh,three=True)
-print(cl.after_delay(1,bruh))
-```
+- All `delay` functions support **asyncio coroutines** and regular functions.  
+- CLI commands allow using Chronolight **without writing Python scripts**.  
+- Timeline and Chain support threaded execution, pausing, repeating, and conditional flows.
