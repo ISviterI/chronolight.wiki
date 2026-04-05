@@ -13,20 +13,32 @@ pip install chronolight
 Main class for creating timelines
 
 
-### .call(function, *args, **kwargs)
+### `.call(function, *args, **kwargs)`
 Calls a function
 
-### .wait(seconds:float)
+### `.wait(seconds:float)`
 Waits N seconds in timeline
 
-### .run(threaded:bool)
+### `.run(threaded:bool)`
 Runs the timeline
 
-## .delay(seconds:float, function, *args, **kwargs)
+## `.delay(seconds:float, function, *args, **kwargs)`
 Waits N seconds and then activates threaded function
 
-## .after_delay(seconds:float, function, *args, **kwargs)
+## `.after_delay(seconds:float, function, *args, **kwargs)`
 Same as `.delay()` but it doesn't activate threaded function but returns the returned value
+
+### Chain
+Main class for building chains
+
+## `.then(seconds:float, function, *args, **kwargs)`
+Same as `.delay()`, returns `self` also activates only if the last result was true
+
+## `.then_if(seconds:float, function, result, *args, **kwargs))`
+Same as `.then()`, compares the last result from `.then()` with `result` argument
+
+## `.then_else(seconds:float, function, *args, **kwargs)`
+Same as `.then()`, only works if the last result from `.then_if()` was false
 
 # Quick start
 ```python
