@@ -1,6 +1,6 @@
 ### Dashcode examples (By creator)
 
-# Animation:
+# Animation (1.2.0):
 ```python
 import chronolight as cl
 
