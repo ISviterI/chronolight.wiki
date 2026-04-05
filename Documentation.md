@@ -32,7 +32,7 @@ Same as `.delay()` but it doesn't activate threaded function but returns the ret
 Main class for building chains
 
 ### `.then(seconds:float, function, *args, **kwargs)`
-Same as `.delay()`, returns `self` also activates only if the last result was true
+Same as `.delay()`, returns `self`
 
 ### `.then_if(seconds:float, function, result, *args, **kwargs))`
 Same as `.then()`, compares the last result from `.then()` with `result` argument
