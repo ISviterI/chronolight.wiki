@@ -1,4 +1,4 @@
-Chronolight Documentation (1.0.1)
+Chronolight Documentation (1.1.0)
 
 
 # Installation
@@ -27,6 +27,27 @@ Waits N seconds and then activates threaded function
 
 ## .after_delay(seconds:float, function, *args, **kwargs)
 Same as `.delay()` but it doesn't activate threaded function but returns the returned value
+
+# Quick start
+```python
+import chronolight as cl
+
+# using delay
+
+cl.delay(1,lambda: print("1 second"))
+
+# using timeline
+
+tl = cl.Timeline()
+tl.call(lambda: print("Timeline start"))
+tl.wait(2)
+tl.call(lambda: print("Timeline end"))
+tl.run()
+
+print("Timeline end 2")
+
+# pretty cool right?
+```
 
 # Advanced start
 ```python
