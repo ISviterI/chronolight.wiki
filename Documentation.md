@@ -28,16 +28,16 @@ Waits N seconds and then activates threaded function
 ## `.after_delay(seconds:float, function, *args, **kwargs)`
 Same as `.delay()` but it doesn't activate threaded function but returns the returned value
 
-### Chain
+## Chain
 Main class for building chains
 
-## `.then(seconds:float, function, *args, **kwargs)`
+### `.then(seconds:float, function, *args, **kwargs)`
 Same as `.delay()`, returns `self` also activates only if the last result was true
 
-## `.then_if(seconds:float, function, result, *args, **kwargs))`
+### `.then_if(seconds:float, function, result, *args, **kwargs))`
 Same as `.then()`, compares the last result from `.then()` with `result` argument
 
-## `.then_else(seconds:float, function, *args, **kwargs)`
+### `.then_else(seconds:float, function, *args, **kwargs)`
 Same as `.then()`, only works if the last result from `.then_if()` was false
 
 # Quick start
