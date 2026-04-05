@@ -1,8 +1,60 @@
-# Chronolight Documentation (1.0.0)
+Chronolight Documentation (1.0.1)
 
 
-## Installation
+# Installation
 
 ```bash
 pip install chronolight
+```
+
+# API Reference
+
+## Timeline
+Main class for creating timelines
+
+
+### .call(function, *args, **kwargs)
+Calls a function
+
+### .wait(seconds:float)
+Waits N seconds in timeline
+
+### .run(threaded:bool)
+Runs the timeline
+
+## .delay(seconds:float, function, *args, **kwargs)
+Waits N seconds and then activates threaded function
+
+## .after_delay(seconds:float, function, *args, **kwargs)
+Same as `.delay()` but it doesn't activate threaded function but returns the returned value
+
+# Advanced start
+```python
+import chronolight as cl
+
+# bruh
+
+def bruh(three:bool=False):
+    if three:
+        print("bruh3")
+    else:
+        print("bruh")
+    return 5
+
+# creating timeline
+
+tl = cl.Timeline()
+tl.call(bruh)
+tl.wait(1)
+tl.call(bruh, True)
+tl.run(True)
+
+# creating chain
+
+cl.Chain(1,lambda: print("bruh1")).then(1,lambda: print("bruh2")).then(1,bruh, True).then_if(1,lambda:print("gud bruh"),5).then_else(1,lambda:print("not gud bruh"))
+
+# using delay and after_delay
+
+cl.delay(2,bruh,three=True)
+print(cl.after_delay(1,bruh))
 ```
