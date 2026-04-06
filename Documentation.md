@@ -1,4 +1,4 @@
-# Chronolight Documentation (1.2.8)
+# Chronolight Documentation (1.3.2)
 
 ## Installation
 
@@ -55,11 +55,18 @@ Repeats the timeline `times` times.
 #### `.reverse()`
 Reverses the order of actions.  
 
-#### `.pause()` / `.resume()`
+#### `.pause()` and `.resume()`
 Pauses or resumes the timeline during execution.
+
+#### `.visualise()`
+Prints all the actions and when they are activated
 
 ---
 
+### **AsyncTimeline**
+Same as `Timeline` class but with async functions
+
+---
 ### **Chain**
 A class for chaining multiple delayed functions with conditional logic.
 
@@ -74,7 +81,7 @@ Executes `function` if the last `.then_if()` returned false.
 
 ---
 
-## CLI Commands (`chronolight`)
+## CLI Commands (`chronolight` or `cl`)
 
 ### `execute`
 Execute a shell command after a delay.
