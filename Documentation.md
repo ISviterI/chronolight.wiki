@@ -1,4 +1,4 @@
-# Chronolight Documentation (1.3.2)
+# Chronolight Documentation (1.3.3)
 
 ## Installation
 
@@ -60,6 +60,9 @@ Pauses or resumes the timeline during execution.
 
 #### `.visualise()`
 Prints all the actions and when they are activated
+
+#### `.copy()`
+Returns copy of Timeline, good for samples
 
 ---
 
