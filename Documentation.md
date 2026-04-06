@@ -26,6 +26,19 @@ delay(2, lambda: print("Executed after 2 seconds"))
 ### `.on_error(func, callback, *args, **kwargs)`
 Tries `func` with `*args` and `**kwargs` and executes `callback` if error occured
 
+```python
+import chronolight as cl
+
+def plus(num):
+    num += 1
+    return num
+
+def if_error(error):
+    print(error)
+
+cl.on_error(plus, if_error, "0")
+```
+
 ---
 
 ### `after_delay(seconds: float, func, *args, **kwargs)`
