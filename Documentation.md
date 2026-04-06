@@ -1,4 +1,4 @@
-# Chronolight Documentation (1.3.3)
+# Chronolight Documentation (1.3.5)
 
 ## Installation
 
@@ -20,6 +20,11 @@ from chronolight import delay
 
 delay(2, lambda: print("Executed after 2 seconds"))
 ```
+
+---
+
+### `.on_error(func, callback, *args, **kwargs)`
+Tries `func` with `*args` and `**kwargs` and executes `callback` if error occured
 
 ---
 
