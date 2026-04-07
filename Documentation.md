@@ -1,4 +1,4 @@
-# Chronolight Documentation (1.4.2)
+# Chronolight Documentation (1.4.4)
 
 ## Installation
 
@@ -113,49 +113,6 @@ Executes `function` only if the last `.then()` returned `result`.
 
 #### `.then_else(seconds: float, function, *args, **kwargs)`
 Executes `function` if the last `.then_if()` returned false.
-
----
-
-## CLI Commands (`chronolight` or `cl`)
-
-### `execute`
-Execute a shell command after a delay.
-
-```bash
-chronolight execute 5 "echo Hello World"
-```
-
-Options:  
-- `--seconds` (`int`) — delay before execution.  
-- `--command` (`str`) — shell command to execute.  
-- `--repeat` (`int`) — number of times to repeat the command.
-
----
-
-### `timer`
-Simple countdown timer with optional system notification.
-
-```bash
-chronolight timer 10 "Time's up!"
-```
-
-Options:  
-- `--seconds` (`int`) — countdown duration.  
-- `--message` (`str`) — message after timer ends.  
-- `--notify` (`bool`) — enable system notification.
-
----
-
-### `progress`
-Display a progress bar for a given time.
-
-```bash
-chronolight progress 5 "Loading..."
-```
-
-Options:  
-- `--seconds` (`int`) — total duration.  
-- `--message` (`str`) — description for the progress bar.
 
 ---
 
