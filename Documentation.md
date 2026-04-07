@@ -1,4 +1,4 @@
-# Chronolight Documentation (1.4.1)
+# Chronolight Documentation (1.4.2)
 
 ## Installation
 
@@ -92,6 +92,9 @@ Prints all the actions and when they are activated
 
 #### `.copy()`
 Returns copy of Timeline, good for samples
+
+#### `.add_eventemitter(eventemitter)`
+Adds EventEmitter to the timeline, it activates events: run (when `.run()` is activated), call and wait
 
 ---
 
