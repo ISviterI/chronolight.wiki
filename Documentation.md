@@ -1,4 +1,4 @@
-# Chronolight Documentation (1.4.4)
+# Chronolight Documentation (1.4.5)
 
 ## Installation
 
@@ -95,6 +95,11 @@ Returns copy of Timeline, good for samples
 
 #### `.add_eventemitter(eventemitter)`
 Adds EventEmitter to the timeline, it activates events: run (when `.run()` is activated), call and wait
+
+#### `.every(seconds:float,func=None,times:int=1,until=None,*args,**kwargs)`
+Adds delay to timeline and then calls `func` in timeline if `until` is None `times` times
+But if `until` is not None it adds as an action to self.actions in timeline
+and calls func every `seconds` seconds until `until` is True
 
 ---
 
