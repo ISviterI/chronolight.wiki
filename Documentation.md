@@ -1,4 +1,4 @@
-# Chronolight Documentation (1.3.5)
+# Chronolight Documentation (1.4.0)
 
 ## Installation
 
@@ -51,6 +51,17 @@ from chronolight import after_delay
 result = after_delay(1, lambda: 5+5)
 print(result)  # 10
 ```
+
+---
+
+### **EventEmitter**
+A class for emitting and creating events.
+
+#### `.on(name:str,func)`
+Adds function with name to self.events (Can add multiple events on one name)
+
+#### `.emit(name:str,*args,**kwargs)`
+Executes functions from self.events
 
 ---
 
