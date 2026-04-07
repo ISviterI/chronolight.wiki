@@ -1,4 +1,4 @@
-# Chronolight Documentation (1.4.5)
+# Chronolight Documentation (1.4.6)
 
 ## Installation
 
