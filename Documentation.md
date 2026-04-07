@@ -107,7 +107,7 @@ and calls func every `seconds` seconds until `until` is True
 Same as `Timeline` class but with async functions
 
 ---
-### **Chain**
+### **Chain(seconds: float, function, logging:bool *args, **kwargs)**
 A class for chaining multiple delayed functions with conditional logic.
 
 #### `.then(seconds: float, function, *args, **kwargs)`
