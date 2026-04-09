@@ -1,4 +1,4 @@
-# Chronolight Documentation (1.5.4)
+# Chronolight Documentation (1.6.1)
 
 ## Installation
 
@@ -10,7 +10,10 @@ pip install chronolight
 
 ## API Reference
 
-### `delay(seconds: float, func, *args, **kwargs)`
+### `@delayed(seconds:float)`
+Same as `.delay()` but used as decorator
+
+### `.delay(seconds: float, func, *args, **kwargs)`
 Waits for `seconds` seconds and executes `func`.  
 - Supports **sync** and **async** functions.  
 - Executes in a separate thread or asyncio task if needed.
@@ -26,6 +29,7 @@ delay(2, lambda: print("Executed after 2 seconds"))
 
 ### `.on_error(func, callback, *args, **kwargs)`
 Tries `func` with `*args` and `**kwargs` and executes `callback` if error occured
+- Also can be used as decorator if `func==None`
 
 ```python
 import chronolight as cl
