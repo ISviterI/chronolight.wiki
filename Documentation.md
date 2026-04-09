@@ -1,4 +1,4 @@
-# Chronolight Documentation (1.5.1)
+# Chronolight Documentation (1.5.4)
 
 ## Installation
 
@@ -14,6 +14,7 @@ pip install chronolight
 Waits for `seconds` seconds and executes `func`.  
 - Supports **sync** and **async** functions.  
 - Executes in a separate thread or asyncio task if needed.
+- Can be cancelled by using `.cancel()`
 
 ```python
 from chronolight import delay
@@ -62,6 +63,12 @@ Adds function with name to self.events (Can add multiple events on one name)
 
 #### `.emit(name:str,*args,**kwargs)`
 Executes functions from self.events
+
+#### `.once(name:str,func)`
+Same as `.on()` but can be emitted only once
+
+#### `.off(name:str,func)`
+Deletes function from name
 
 ---
 
